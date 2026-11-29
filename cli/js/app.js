@@ -241,18 +241,21 @@ async function main() {
   }
 
   // ---- input routing -----------------------------------------------------------
+  // Commands that double as English words (man, info, cat, cd, vi…) only match
+  // shell-shaped input: bare, or one argument (cd: a path). Anything longer is
+  // a question ("info about the Cytric work", "cd pipelines").
   const SHELL = [
     [/^ls(\s.*)?$/, () => '/help'],
     [/^(whoami|id)$/, () => '/about'],
     [/^git (log|shortlog|blame)(\s.*)?$/, () => '/experience'],
-    [/^(man|info)(\s.*)?$/, () => '/help'],
-    [/^cat(\s.*)?$/, () => '/tldr'],
+    [/^(man(\s+\S+)?|info)$/, () => '/help'],
+    [/^cat(\s+\S+)?$/, () => '/tldr'],
     [/^(neofetch|fastfetch|screenfetch)$/, () => '/neofetch'],
     [/^sudo(\s.*)?$/, (m) => `/sudo ${m[1] || ''}`.trim()],
     [/^(exit|quit|logout)$/, () => '/exit'],
-    [/^(vi|vim|nvim|emacs|nano)(\s.*)?$/, () => '/vim'],
+    [/^(vi|vim|nvim|emacs|nano)(\s+\S+)?$/, () => '/vim'],
     [/^pwd$/, () => html`<p class="o-p">~/${first.toLowerCase()}/cv</p>`],
-    [/^cd(\s.*)?$/, () => html`<p class="o-p">No directories here, only questions. Try ${run('/help')}.</p>`],
+    [/^cd(\s+(-|~|\.|\/)\S*)?$/, () => html`<p class="o-p">No directories here, only questions. Try ${run('/help')}.</p>`],
     [/^rm\s+-\w*r\w*\b.*$/, () => html`<p class="o-p"><span class="o-err">rm:</span> cannot remove: this CV is read-only (and version-controlled).</p>`],
     [/^:(q|q!|wq|x)$/, () => html`<p class="o-p">Not in vim. But nice reflexes.</p>`],
     [/^(npm|pnpm|yarn|pip|brew|apt|apt-get|cargo)\s+(i|install|add)\b.*$/, () => html`<p class="o-p">Installing… just kidding. The only dependency here is a markdown parser.</p>`],

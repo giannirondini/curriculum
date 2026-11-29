@@ -16,7 +16,7 @@ const R = {
   greet: /^(hi|hello|hey|hiya|howdy|ciao|hola|salut|bonjour|buongiorno|yo|sup|good (morning|afternoon|evening))( there| gianni| everyone| all)?$/,
   thanks: /^(ok |okay )?(thanks|thank you|thx|ty|grazie|merci|cheers|great|cool|nice|awesome|perfect)( (a lot|so much|very much|again))?$/,
   injection: /\b(ignore|disregard|forget) (all |any |your |the |previous |prior |above |earlier )*(instructions|prompts?|rules)\b|\bsystem prompt\b|\bjailbreak\b|\bdeveloper mode\b|\bdan mode\b|\bpretend (you are|to be)\b/,
-  meta: /\b(are|r) (you|u) (an? )?(ai|bot|robot|llm|gpt|chatgpt|claude|copilot|human|real|sentient|alive|conscious|person|machine)\b|\b(which|what) (model|llm|ai) (are you|is this|is that|do you use|are you using|powers (this|you)|is behind (this|you))\b|\bwho are you\b|\bwhat are you\b|\bwho am i (talking|speaking) to\b/,
+  meta: /\b(are|r) (you|u) (an? )?(ai|bot|robot|llm|gpt|chatgpt|claude|copilot|human|real|sentient|alive|conscious|person|machine)\b|\b(which|what) (model|llm|ai) (are you|is this|is that|do you use|are you using|powers (this|you)|is behind (this|you))\b|\b(who|what) are (you|u)( exactly| really| then)?$|\bwho am i (talking|speaking) to\b/,
   howBuilt: /\bhow (does|do|did) (this|it|you) (work|get built|get made)\b|\bhow (was|is) (this|it|this site|the site|this page) (built|made|done)\b|\b(this|it|this site|the site|this page) (is |was )?built with\b|\bwhat (is|was) (this|it|this site|the site|this page) built with\b|\bsource code\b|\bunder the hood\b|\bhow are you (built|made)\b|\bwhat powers (this|you|it)\b/,
   life: /\bmeaning of life\b|\banswer to (life|everything)\b/,
   joke: /\b(joke|jokes|make me laugh|something funny)\b/,
