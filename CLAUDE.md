@@ -103,7 +103,7 @@ Two distinct mechanisms — both wrapped in `@media (prefers-reduced-motion: no-
 
 ## Theme
 
-`initThemeToggle()` runs **before** the markdown fetch so the page never paints in the wrong theme on reload. Stored in `localStorage.cvTheme`; first visit honors `prefers-color-scheme`. Toggle button updates `aria-pressed` + `aria-label` so screen readers announce the action.
+An inline `<head>` script in `index.html` (same as the CLI's) sets `data-theme` before first paint, so the page never flashes the wrong theme; `initThemeToggle()` in the deferred `main.js` then re-applies it and wires the button. Stored in `localStorage.cvTheme`; first visit honors `prefers-color-scheme`. Toggle button updates `aria-pressed` + `aria-label` so screen readers announce the action.
 
 ## Print
 
