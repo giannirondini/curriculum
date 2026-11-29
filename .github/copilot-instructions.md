@@ -74,4 +74,4 @@ Enrichment passes depend on strict formatting. Deviating silently falls back to 
 
 ## Deploy
 
-Push to `main` triggers `.github/workflows/deploy.yml`, which stages all files (excluding `prompt.md`, `README.md`, `.git`, `.github`, `.DS_Store`) and publishes via `actions/deploy-pages`. Repo Settings → Pages must use **Source: GitHub Actions**.
+Push to `main` triggers `.github/workflows/deploy.yml`, which stages all files (excluding `README.md`, `CLAUDE.md`, `.git`, `.github`, `.DS_Store`) and publishes via `actions/deploy-pages`. Repo Settings → Pages must use **Source: GitHub Actions**.
