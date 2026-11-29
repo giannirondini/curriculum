@@ -9,7 +9,9 @@ A static site that renders `cv.md` as a polished, interactive CV — in two fron
 - **Classic** (`/`, `index.html` + `main.js` + `style.css`): the designed single-page CV.
 - **CLI** (`/cli/`, `cli/`): the same CV as an AI-assistant-style terminal — slash commands plus plain-English questions answered **offline** (intent rules + BM25 retrieval, no LLM).
 
-Vanilla HTML/CSS/JS only — no framework, no Node, no build pipeline. Deployed to GitHub Pages; `cli/` is published automatically at `/cli/` by the same workflow.
+Vanilla HTML/CSS/JS only — no framework, no Node, no build pipeline. **Do not introduce npm, bundlers, frameworks, or server-side code.** Deployed to GitHub Pages; `cli/` is published automatically at `/cli/` by the same workflow.
+
+`.github/copilot-instructions.md` is a short pointer to this file (plus the hard rules, for Copilot surfaces that don't follow links). Keep this file as the single source; update the pointer's rules only if a hard rule changes.
 
 ## Commands
 
@@ -21,8 +23,10 @@ There is no build, lint, or test setup. The site runs directly from source.
 python3 -m http.server 8000
 
 # Deploy: push to main. .github/workflows/deploy.yml stages all files
-# (excluding README.md, CLAUDE.md, .git, .github, .DS_Store) and publishes
+# (excluding README.md, CLAUDE.md, .gitignore, .git, .github, .DS_Store) and publishes
 # via actions/deploy-pages. Repo Settings → Pages must use "Source: GitHub Actions".
+# Check: `gh api repos/{owner}/{repo}/pages --jq .build_type` must say "workflow".
+# The leftover `source: main /` in that response is inert and can't be cleared.
 ```
 
 When iterating on layout, hard-reload (Cmd-Shift-R) — `cv.md` is fetched with `cache: 'no-cache'`, but `style.css` and `main.js` are not.
@@ -32,7 +36,13 @@ When iterating on layout, hard-reload (Cmd-Shift-R) — `cv.md` is fetched with 
 `cv.md` is the **single source of truth**. Do not hardcode CV content into `index.html`. The page is assembled at runtime in three stages, all in `main.js`:
 
 1. **Parse**: `marked.parse(md)` (vendored at `vendor/marked.min.js`) produces raw HTML inside a detached `<div>`.
-2. **Enrichment passes**: `main.js` walks the detached fragment and *transforms* it before mount. This is what turns flat markdown output into the styled CV — wrapping H2-blocks into `<section>`s, converting each Experience H3 + siblings into `<article class="job">` with collapsible body, splitting meta lines into `.job-company`/`.job-team`/`.job-dates` spans, turning Stack paragraphs into `<ul class="chips">` with `data-skill` attributes, converting the Core Competencies table into a category-filter UI, etc.
+2. **Enrichment passes**: `main.js` walks the detached fragment and *transforms* it before mount. This is what turns flat markdown output into the styled CV:
+   - `splitHeader()`: H1 + subtitle + contacts → `.hero`.
+   - `groupSections()`: each `## Heading` block → `<section id="{slug}">`.
+   - `enrichExperience()`: each H3 + siblings → `<article class="job">` with a collapsible `.job__body`; the meta line splits into `.job__company` / `.job__team` / `.job__dates`, an all-italic next paragraph becomes `.job__descriptor`, and the Stack paragraph becomes `<ul class="chips chips--stack">` with `data-skill` attributes.
+   - `enrichSkills()`: the Core Competencies table → category-filter UI (`.cat-chip` buttons, `.skill-group` lists).
+   - `enrichProjects()`: project list items → cards with tech chips.
+   - `enrichEducation()`: list items → `.edu-entry` timeline.
 3. **Mount + wire**: the enriched fragment is appended to `<main id="cv">`, then nav, collapse handlers, skills filter, theme toggle, scroll observers are wired.
 
 CSS in `style.css` only targets the **enriched** structure (`.job`, `.chip`, `.skill-group`, `.edu-entry`) — never the raw `<h3>`/`<ul>` output of marked.
