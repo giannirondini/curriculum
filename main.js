@@ -682,7 +682,10 @@ function initActiveSectionTracker() {
 
 function initThemeToggle() {
   const btn = document.getElementById('themeToggle');
-  const saved = localStorage.getItem('cvTheme');
+  // Storage can throw (blocked site data, sandboxed iframes): never let the
+  // theme preference take the whole CV down with it.
+  let saved = null;
+  try { saved = localStorage.getItem('cvTheme'); } catch { /* use default */ }
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   applyTheme(saved || (prefersDark ? 'dark' : 'light'));
 
@@ -691,7 +694,7 @@ function initThemeToggle() {
     const current = document.documentElement.dataset.theme || 'light';
     const next = current === 'dark' ? 'light' : 'dark';
     applyTheme(next);
-    localStorage.setItem('cvTheme', next);
+    try { localStorage.setItem('cvTheme', next); } catch { /* not persisted */ }
   });
 }
 
