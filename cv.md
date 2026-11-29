@@ -136,6 +136,12 @@ Personal projects built to explore AI tooling, developer experience, and product
 - **[🎙️ local-whisper](https://github.com/giannirondini/local-whisper)** — *Python · Whisper · Ollama*
   Privacy-focused, fully offline voice-to-text tool for macOS: hotkey-triggered audio capture, Whisper transcription, Ollama-based refinement. 100% local inference, no cloud dependencies.
 
+- **[🔊 ollama-tts-reader](https://github.com/giannirondini/ollama-tts-reader)** — *Zsh · Perl · Ollama · Gemma · Alfred*
+  The reverse of local-whisper: select text in any macOS app and hear it read aloud by Ollama's local Phonon TTS, or get a short summary from a local Gemma model first. Alfred workflow, right-click Service and CLI front-ends; the next chunk is synthesised while the current one plays, so speech starts almost immediately. 100% local, no pip or brew installs.
+
+- **[🔖 SidebArc](https://github.com/giannirondini/sidebarc)** — *Swift · AppKit · macOS*
+  Native macOS bookmark manager that attaches to any browser window as an Arc-style sidebar. Extended fork of [Arcmark](https://github.com/Geek-1001/arcmark) (MIT): added profiles, a shared Favorites grid, switch-to-open-tab via Apple Events, data export/import, and custom space colours; hardened the local API used by AI agents with a per-launch bearer token, and tripled the test suite.
+
 - **[🧘 yoga-home](https://github.com/giannirondini/yoga-home)** — *JavaScript · HTML · CSS*
   Static web app for guided yoga, tai-chi, and cardio sessions, designed for users aged 60+ (Italian UI). Deliberately backend-free and subscription-free — a study in minimal, accessible delivery.
 
