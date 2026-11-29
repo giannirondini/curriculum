@@ -664,7 +664,7 @@ hr {
   transition: background 200ms ease, box-shadow 200ms ease;
 }
 
-#professional-experience .job[aria-expanded="true"]::before {
+#professional-experience .job.is-expanded::before {
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-tint);
 }
@@ -720,7 +720,7 @@ hr {
   border-color: var(--accent);
 }
 
-.job[aria-expanded="true"] .job__caret {
+.job.is-expanded .job__caret {
   transform: rotate(180deg);
 }
 
@@ -728,13 +728,23 @@ hr {
   overflow: hidden;
   max-height: 0;
   opacity: 0;
-  transition: max-height 280ms var(--motion-ease), opacity 200ms ease;
+  /* Hidden, not just transparent: collapsed content must not be read or
+     tabbed into. Visibility flips after the collapse animation finishes. */
+  visibility: hidden;
+  transition:
+    max-height 280ms var(--motion-ease),
+    opacity 200ms ease,
+    visibility 0s linear 280ms;
 }
 
-.job[aria-expanded="true"] .job__body {
+.job.is-expanded .job__body {
   max-height: 4000px;
   opacity: 1;
-  transition: max-height 480ms var(--motion-ease), opacity 280ms ease 80ms;
+  visibility: visible;
+  transition:
+    max-height 480ms var(--motion-ease),
+    opacity 280ms ease 80ms,
+    visibility 0s;
 }
 
 .job__meta {
@@ -1143,6 +1153,26 @@ hr {
       transform var(--motion-duration) var(--motion-ease);
   }
 
+  /* Revealed chips: the rule above ties .chip.is-dimmed / .is-highlighted on
+     specificity and wins on order, which would cancel the skills filter and
+     drop the chip's colour transitions. Hand both properties back. */
+  .chip.is-offscreen.is-visible {
+    transition:
+      background 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease,
+      opacity var(--motion-duration) var(--motion-ease),
+      transform var(--motion-duration) var(--motion-ease);
+  }
+
+  .chip.is-highlighted.is-offscreen.is-visible {
+    transform: translateY(-1px);
+  }
+
+  .chip.is-dimmed.is-offscreen.is-visible {
+    opacity: 0.3;
+  }
+
   /* Hero stagger — pure CSS, runs once on first paint */
   .hero__photo,
   .hero__text > * {
@@ -1283,6 +1313,7 @@ hr {
   .job__body {
     max-height: none !important;
     opacity: 1 !important;
+    visibility: visible !important;
     overflow: visible !important;
   }
 
@@ -1319,6 +1350,17 @@ hr {
     background: transparent;
     border: 1px solid var(--border);
     color: var(--text-soft);
+  }
+
+  /* A skills filter left active must not leak into the printout */
+  .chip.is-highlighted,
+  .chip.is-dimmed {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text-soft);
+    box-shadow: none;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   /* Disable all reveal animation states for print */

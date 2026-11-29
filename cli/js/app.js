@@ -241,18 +241,21 @@ async function main() {
   }
 
   // ---- input routing -----------------------------------------------------------
+  // Commands that double as English words (man, info, cat, cd, vi…) only match
+  // shell-shaped input: bare, or one argument (cd: a path). Anything longer is
+  // a question ("info about the Cytric work", "cd pipelines").
   const SHELL = [
     [/^ls(\s.*)?$/, () => '/help'],
     [/^(whoami|id)$/, () => '/about'],
     [/^git (log|shortlog|blame)(\s.*)?$/, () => '/experience'],
-    [/^(man|info)(\s.*)?$/, () => '/help'],
-    [/^cat(\s.*)?$/, () => '/tldr'],
+    [/^(man(\s+\S+)?|info)$/, () => '/help'],
+    [/^cat(\s+\S+)?$/, () => '/tldr'],
     [/^(neofetch|fastfetch|screenfetch)$/, () => '/neofetch'],
     [/^sudo(\s.*)?$/, (m) => `/sudo ${m[1] || ''}`.trim()],
     [/^(exit|quit|logout)$/, () => '/exit'],
-    [/^(vi|vim|nvim|emacs|nano)(\s.*)?$/, () => '/vim'],
+    [/^(vi|vim|nvim|emacs|nano)(\s+\S+)?$/, () => '/vim'],
     [/^pwd$/, () => html`<p class="o-p">~/${first.toLowerCase()}/cv</p>`],
-    [/^cd(\s.*)?$/, () => html`<p class="o-p">No directories here, only questions. Try ${run('/help')}.</p>`],
+    [/^cd(\s+(-|~|\.|\/)\S*)?$/, () => html`<p class="o-p">No directories here, only questions. Try ${run('/help')}.</p>`],
     [/^rm\s+-\w*r\w*\b.*$/, () => html`<p class="o-p"><span class="o-err">rm:</span> cannot remove: this CV is read-only (and version-controlled).</p>`],
     [/^:(q|q!|wq|x)$/, () => html`<p class="o-p">Not in vim. But nice reflexes.</p>`],
     [/^(npm|pnpm|yarn|pip|brew|apt|apt-get|cargo)\s+(i|install|add)\b.*$/, () => html`<p class="o-p">Installing… just kidding. The only dependency here is a markdown parser.</p>`],
@@ -288,12 +291,12 @@ async function main() {
   }
 
   let chain = Promise.resolve();
-  function execute(value) {
+  function execute(value, opts) {
     ui.queue.add();
     chain = chain
       .then(() => {
         ui.queue.done();
-        return doExecute(value);
+        return doExecute(value, opts);
       })
       .catch((e) => {
         console.error(e);
@@ -302,7 +305,7 @@ async function main() {
     return chain;
   }
 
-  async function doExecute(value) {
+  async function doExecute(value, { fromLink = false } = {}) {
     const input = value.trim();
     if (!input) return;
     lastRun = input;
@@ -315,7 +318,7 @@ async function main() {
       out = await ui.render(ex, { html: route.html });
       result = { deeplink: false };
     } else if (route.cmd) {
-      result = await commands.exec(route.cmd);
+      result = await commands.exec(route.cmd, { fromLink });
       if (result?.html) out = await ui.render(ex, { html: result.html });
       else if (ex.isConnected && route.cmd.startsWith('/clear')) ex.remove();
     } else {
@@ -360,13 +363,13 @@ async function main() {
 
   // Deep link first, then anything typed while loading (queued behind it).
   const initial = readHash();
-  const initialRun = initial ? execute(initial) : null;
+  const initialRun = initial ? execute(initial, { fromLink: true }) : null;
   ui.setReady();
   await initialRun;
   ui.focus();
 
   window.addEventListener('hashchange', () => {
     const v = readHash();
-    if (v && v !== lastRun) execute(v);
+    if (v && v !== lastRun) execute(v, { fromLink: true });
   });
 }
