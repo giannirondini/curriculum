@@ -46,6 +46,7 @@ Enrichment depends on the CV following specific conventions. **If a section brea
 - **Experience jobs**: `### Title` → `**Company** · Team · *Dates*` paragraph → optional `*descriptor*` paragraph → bullet list → `**Stack:** A · B · C` paragraph. The Stack paragraph is split on `·` to produce chips.
 - **Projects**: each `<li>` should be `**[Name](url)** — *Tech · A · B* \n description text`.
 - **Skills table**: 2-column markdown table in `## Core Competencies`. Column 1 = category name (becomes a clickable filter chip), column 2 = `Skill A · Skill B · Skill (X, Y, Z)`. Parenthesized lists get auto-expanded into individual tokens for filter matching.
+- **Tildes**: write "approximately" as `\~300`, never a bare `~300`. marked's GFM strikethrough accepts *single* tildes, so two bare `~` in one paragraph strike through everything between them, on both front-ends.
 
 ### Skills filter matching
 
