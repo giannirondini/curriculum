@@ -27,6 +27,10 @@ export function stem(w) {
   if (IRREGULAR[w]) return IRREGULAR[w];
   let t = w;
   if (t.length <= 3) return t;
+  // Fold British spelling onto American before suffix stripping, so
+  // "customisation" / "customization" (optimise, Dockerised, travellers…)
+  // share a stem whichever one the CV or the visitor uses.
+  t = t.replace(/is(e|ed|es|ing|ation|ations)$/, 'iz$1').replace(/^travell/, 'travel');
   if (t.endsWith('ies') && t.length > 4) return `${t.slice(0, -3)}y`;
   if (/(ss|x|ch|sh)es$/.test(t)) t = t.slice(0, -2);
   else if (t.endsWith('s') && !/(ss|us|is)$/.test(t)) t = t.slice(0, -1);
@@ -49,7 +53,18 @@ const SYNONYMS = {
   ai: 'genai llm copilot claude mcp agent prompt ollama',
   genai: 'ai llm copilot claude agent',
   llm: 'ollama lm studio genai ai',
-  agent: 'agents mcp copilot',
+  agent: 'agents mcp copilot langgraph agentic',
+  agentic: 'agent agents langgraph multi',
+  multiagent: 'multi agent agents orchestration',
+  orchestration: 'multi agent langgraph',
+  langgraph: 'agent agentic python',
+  analytics: 'analytic data databricks sql query agent',
+  data: 'analytics databricks sql',
+  databricks: 'azure analytics data sql',
+  sql: 'databricks query plsql database',
+  semantic: 'ossie layer',
+  ossie: 'semantic layer',
+  foundry: 'azure ai',
   frontend: 'angular typescript rxjs ngrx ui javascript',
   ui: 'frontend angular ux',
   ux: 'ui design',
@@ -79,7 +94,7 @@ const SYNONYMS = {
   modernization: 'migration redesign',
   hospitality: 'hotel ihotelier travelclick',
   hotel: 'hospitality ihotelier',
-  airline: 'ndc offer pricing',
+  airline: 'ndc offer pricing analytics',
   travel: 'cytric amadeus airline hospitality',
   health: 'hospital ministry aifa',
   healthcare: 'health hospital aifa',

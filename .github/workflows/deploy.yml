@@ -33,6 +33,7 @@ jobs:
             --exclude='.github' \
             --exclude='.DS_Store' \
             --exclude='README.md' \
+            --exclude='CLAUDE.md' \
             ./ _site/
 
       - name: Upload artifact
