@@ -172,7 +172,7 @@ function enrichExperience(section) {
 
     const article = document.createElement('article');
     article.className = 'job';
-    article.setAttribute('aria-expanded', String(expanded));
+    article.classList.toggle('is-expanded', expanded);
 
     const header = document.createElement('button');
     header.type = 'button';
@@ -569,10 +569,16 @@ function wireCollapse(mount) {
     if (!header) return;
     const article = header.closest('.job');
     if (!article) return;
-    const expanded = article.getAttribute('aria-expanded') === 'true';
-    article.setAttribute('aria-expanded', String(!expanded));
-    header.setAttribute('aria-expanded', String(!expanded));
+    setJobExpanded(article, !article.classList.contains('is-expanded'));
   });
+}
+
+// State lives on the header button (aria-expanded, the only element where it
+// is valid) plus an .is-expanded styling hook on the article. Collapsed bodies
+// are visibility:hidden in CSS, so they also leave the a11y tree and tab order.
+function setJobExpanded(article, open) {
+  article.classList.toggle('is-expanded', open);
+  article.querySelector('.job__header')?.setAttribute('aria-expanded', String(open));
 }
 
 function wireSkillsFilter(mount) {
@@ -640,8 +646,7 @@ function wireSkillsFilter(mount) {
       // Auto-expand jobs that have at least one highlighted stack chip
       mount.querySelectorAll('.job').forEach((job) => {
         if (job.querySelector('.chip.is-highlighted')) {
-          job.setAttribute('aria-expanded', 'true');
-          job.querySelector('.job__header')?.setAttribute('aria-expanded', 'true');
+          setJobExpanded(job, true);
         }
       });
     });

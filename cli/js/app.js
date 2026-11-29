@@ -291,12 +291,12 @@ async function main() {
   }
 
   let chain = Promise.resolve();
-  function execute(value) {
+  function execute(value, opts) {
     ui.queue.add();
     chain = chain
       .then(() => {
         ui.queue.done();
-        return doExecute(value);
+        return doExecute(value, opts);
       })
       .catch((e) => {
         console.error(e);
@@ -305,7 +305,7 @@ async function main() {
     return chain;
   }
 
-  async function doExecute(value) {
+  async function doExecute(value, { fromLink = false } = {}) {
     const input = value.trim();
     if (!input) return;
     lastRun = input;
@@ -318,7 +318,7 @@ async function main() {
       out = await ui.render(ex, { html: route.html });
       result = { deeplink: false };
     } else if (route.cmd) {
-      result = await commands.exec(route.cmd);
+      result = await commands.exec(route.cmd, { fromLink });
       if (result?.html) out = await ui.render(ex, { html: result.html });
       else if (ex.isConnected && route.cmd.startsWith('/clear')) ex.remove();
     } else {
@@ -363,13 +363,13 @@ async function main() {
 
   // Deep link first, then anything typed while loading (queued behind it).
   const initial = readHash();
-  const initialRun = initial ? execute(initial) : null;
+  const initialRun = initial ? execute(initial, { fromLink: true }) : null;
   ui.setReady();
   await initialRun;
   ui.focus();
 
   window.addEventListener('hashchange', () => {
     const v = readHash();
-    if (v && v !== lastRun) execute(v);
+    if (v && v !== lastRun) execute(v, { fromLink: true });
   });
 }

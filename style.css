@@ -664,7 +664,7 @@ hr {
   transition: background 200ms ease, box-shadow 200ms ease;
 }
 
-#professional-experience .job[aria-expanded="true"]::before {
+#professional-experience .job.is-expanded::before {
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-tint);
 }
@@ -720,7 +720,7 @@ hr {
   border-color: var(--accent);
 }
 
-.job[aria-expanded="true"] .job__caret {
+.job.is-expanded .job__caret {
   transform: rotate(180deg);
 }
 
@@ -728,13 +728,23 @@ hr {
   overflow: hidden;
   max-height: 0;
   opacity: 0;
-  transition: max-height 280ms var(--motion-ease), opacity 200ms ease;
+  /* Hidden, not just transparent: collapsed content must not be read or
+     tabbed into. Visibility flips after the collapse animation finishes. */
+  visibility: hidden;
+  transition:
+    max-height 280ms var(--motion-ease),
+    opacity 200ms ease,
+    visibility 0s linear 280ms;
 }
 
-.job[aria-expanded="true"] .job__body {
+.job.is-expanded .job__body {
   max-height: 4000px;
   opacity: 1;
-  transition: max-height 480ms var(--motion-ease), opacity 280ms ease 80ms;
+  visibility: visible;
+  transition:
+    max-height 480ms var(--motion-ease),
+    opacity 280ms ease 80ms,
+    visibility 0s;
 }
 
 .job__meta {
@@ -1303,6 +1313,7 @@ hr {
   .job__body {
     max-height: none !important;
     opacity: 1 !important;
+    visibility: visible !important;
     overflow: visible !important;
   }
 

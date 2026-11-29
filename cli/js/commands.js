@@ -119,6 +119,7 @@ export function createCommands(ctx) {
     aliases: ['download'],
     group: 'session',
     deeplink: false,
+    effect: true,
     bare: false,
     exec() {
       actions.downloadPdf();
@@ -134,6 +135,7 @@ export function createCommands(ctx) {
     args: '[light | dark]',
     group: 'session',
     deeplink: false,
+    effect: true,
     complete: () => ['light', 'dark'].map((t) => ({ value: `/theme ${t}`, label: t, desc: `${t} theme` })),
     exec(arg) {
       const t = ['light', 'dark'].includes(arg) ? arg : null;
@@ -148,6 +150,7 @@ export function createCommands(ctx) {
     aliases: ['link', 'permalink'],
     group: 'session',
     deeplink: false,
+    effect: true,
     async exec() {
       const url = location.href;
       const copied = await actions.copy(url);
@@ -157,13 +160,14 @@ export function createCommands(ctx) {
       };
     },
   });
-  def('clear', { desc: 'Clear the screen (Ctrl+L)', aliases: ['cls', 'reset'], group: 'session', deeplink: false, exec: () => actions.clear() });
+  def('clear', { desc: 'Clear the screen (Ctrl+L)', aliases: ['cls', 'reset'], group: 'session', deeplink: false, effect: true, exec: () => actions.clear() });
   def('classic', {
     bare: false,
     desc: 'Open the classic, non-terminal site',
     aliases: ['gui', 'web', 'site'],
     group: 'session',
     deeplink: false,
+    effect: true,
     exec() {
       setTimeout(actions.goClassic, 450);
       return { html: html`<p class="o-p">Switching to the classic site…</p>` };
@@ -289,15 +293,31 @@ export function createCommands(ctx) {
       .map((x) => x.c);
   }
 
-  async function exec(input) {
+  /**
+   * `fromLink`: the input came from the URL hash, not the visitor. Commands
+   * with side effects (`effect: true`: download, redirect, theme, clipboard,
+   * clear) are then offered as a button instead of run.
+   */
+  async function exec(input, { fromLink = false } = {}) {
     const p = parse(input);
-    if (!p) return null;
+    if (!p) {
+      return { ...err(html`Commands go right after the slash, like ${run('/help')} or ${run('/skills')}.`), deeplink: false };
+    }
     const cmd = find(p.name);
     if (!cmd) {
       const near = suggestFor(p.name);
       return {
         ...err(html`Unknown command <code>/${p.name}</code>.${near.length ? html` Did you mean ${near.map((c, i) => html`${i ? ', ' : ''}${run(`/${c.name}`)}`)}?` : ''} ${run('/help')} lists everything.`),
         deeplink: false,
+      };
+    }
+    if (fromLink && cmd.effect) {
+      const typed = `/${p.name}${p.arg ? ` ${p.arg}` : ''}`;
+      return {
+        html: html`<p class="o-p"><code>/${cmd.name}</code> does more than answer, so links don't run it. Run it yourself: ${run(typed)}</p>`,
+        suggest: [typed, '/help'],
+        deeplink: false,
+        command: cmd.name,
       };
     }
     const result = await cmd.exec(p.arg);

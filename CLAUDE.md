@@ -88,7 +88,7 @@ Native ES modules, no bundler. Reads `../cv.md`, `../vendor/marked.min.js`, `../
 Conventions:
 
 - **Escaping:** use the `html` tagged template from `util.js` — interpolations are escaped; only cv.md-derived markup goes through `raw()`. Visitor input is never parsed as HTML (it is echoed via `textContent`).
-- **Deep links:** the URL hash is the last command/question (`cli/#/skills+ai`, `cli/#what+is+mcp`), kept current with `history.replaceState`. Commands with side effects (`/pdf`, `/theme`, `/share`, `/clear`, `/classic`) set `deeplink: false`.
+- **Deep links:** the URL hash is the last command/question (`cli/#/skills+ai`, `cli/#what+is+mcp`), kept current with `history.replaceState`. Commands with side effects (`/pdf`, `/theme`, `/share`, `/clear`, `/classic`) set `deeplink: false` (never written to the hash) and `effect: true` (never run from it: a link shows a button to run them instead). Easter eggs are `deeplink: false` only, so hand-made links to them still work.
 - **Motion:** boot log (once per tab session), thinking spinner and streaming all respect `prefers-reduced-motion`, and any key / Esc / click skips them.
 - **Theme:** shared with the classic site via `localStorage.cvTheme`; an inline `<head>` script applies it before first paint.
 - **Pronouns:** answers refer to the CV owner by name, never by pronoun.
@@ -107,7 +107,7 @@ An inline `<head>` script in `index.html` (same as the CLI's) sets `data-theme` 
 
 ## Print
 
-`@media print` overrides design tokens (forces light theme), hides nav/buttons/category chips, force-expands every `.job__body` regardless of `aria-expanded`, kills timeline rails and reveal-animation classes, and reflows projects to a 2-col grid. Cmd-P should produce a clean single-column document.
+`@media print` overrides design tokens (forces light theme), hides nav/buttons/category chips, force-expands every `.job__body` regardless of `.is-expanded`, kills timeline rails and reveal-animation classes, and reflows projects to a 2-col grid. Cmd-P should produce a clean single-column document.
 
 ## Files that matter
 
