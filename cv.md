@@ -8,9 +8,9 @@
 
 ## Professional Summary
 
-Principal Engineer with **14+ years** across backend (Java, Quarkus, Spring), frontend (Angular, TypeScript), and distributed API architecture. Currently driving **GenAI integration and the developer-experience practice** in a ~300-person department at Amadeus — prompt and context engineering, advanced GitHub Copilot and Claude Code customisation, custom agents and MCP servers. Roughly doubled daily Copilot users (~55 → ~110) over two enablement waves, and now building agentic AI, including a **LangGraph**-based talk-to-your-data agent over Databricks. Ships open source outside the day job: a native macOS Copilot client, MCP tooling, and local-AI pipelines. SAFe-certified Scrum Master who has driven API governance across multi-team organisations.
+Principal Engineer with **14+ years** across backend (Java, Quarkus, Spring), frontend (Angular, TypeScript), and distributed API architecture. Currently driving **GenAI integration and the developer-experience practice** in a \~300-person department at Amadeus — prompt and context engineering, advanced GitHub Copilot and Claude Code customisation, custom agents and MCP servers. Roughly doubled daily Copilot users (\~55 → \~110) over two enablement waves, and now building agentic AI, including a **LangGraph**-based talk-to-your-data agent over Databricks. Ships open source outside the day job: a native macOS Copilot client, MCP tooling, and local-AI pipelines. SAFe-certified Scrum Master who has driven API governance across multi-team organisations.
 
-- 🧠 **AI & GenAI** — Agentic AI (LangGraph), MCP server development, local LLM deployment, Copilot & Claude Code enablement (daily Copilot users ~55 → ~110)
+- 🧠 **AI & GenAI** — Agentic AI (LangGraph), MCP server development, local LLM deployment, Copilot & Claude Code enablement (daily Copilot users \~55 → \~110)
 - 🏗️ **Architecture** — API-first design, API governance, microservices, Azure platform engineering
 - 👥 **Leadership** — SAFe Scrum Master, cross-team mentorship, engineering standards
 - 🛠️ **Open Source** — Native macOS Copilot client, MCP tooling, local-AI pipelines, accessible web apps
@@ -52,7 +52,7 @@ Principal Engineer with **14+ years** across backend (Java, Quarkus, Spring), fr
 
 *Pricing Cockpit — airline offer-price optimisation platform.*
 
-- Drove **GenAI adoption** across a ~300-person department (hands-on support for 6 feature teams plus org-wide enablement): daily active GitHub Copilot users roughly doubled, ~55 → ~110 (peak 120), over two waves. Set prompt/context-engineering standards, rolled out repo-level **GitHub Copilot customisation** and custom agents, piloted **Claude Code**.
+- Drove **GenAI adoption** across a \~300-person department (hands-on support for 6 feature teams plus org-wide enablement): daily active GitHub Copilot users roughly doubled, \~55 → \~110 (peak 120), over two waves. Set prompt/context-engineering standards, rolled out repo-level **GitHub Copilot customisation** and custom agents, piloted **Claude Code**.
 - Operationalised **local LLM tooling** (Ollama, LM Studio) for privacy-sensitive use cases and evaluation workflows, giving engineers AI options without data-exit concerns.
 - Owned end-to-end delivery of the **Pricing Cockpit** — Angular / NgRx / RxJS front-end through Python / OpenAPI back-end on Azure Databricks — including performance tuning that reduced query latency and API response times.
 - Established **engineering standards and knowledge-sharing practices** across the organisation; authored extensive Confluence documentation — architectural decisions, how-to guides, and tooling playbooks — adopted as reference material across teams.
