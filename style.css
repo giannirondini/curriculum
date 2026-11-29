@@ -1143,6 +1143,26 @@ hr {
       transform var(--motion-duration) var(--motion-ease);
   }
 
+  /* Revealed chips: the rule above ties .chip.is-dimmed / .is-highlighted on
+     specificity and wins on order, which would cancel the skills filter and
+     drop the chip's colour transitions. Hand both properties back. */
+  .chip.is-offscreen.is-visible {
+    transition:
+      background 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease,
+      opacity var(--motion-duration) var(--motion-ease),
+      transform var(--motion-duration) var(--motion-ease);
+  }
+
+  .chip.is-highlighted.is-offscreen.is-visible {
+    transform: translateY(-1px);
+  }
+
+  .chip.is-dimmed.is-offscreen.is-visible {
+    opacity: 0.3;
+  }
+
   /* Hero stagger — pure CSS, runs once on first paint */
   .hero__photo,
   .hero__text > * {
@@ -1319,6 +1339,17 @@ hr {
     background: transparent;
     border: 1px solid var(--border);
     color: var(--text-soft);
+  }
+
+  /* A skills filter left active must not leak into the printout */
+  .chip.is-highlighted,
+  .chip.is-dimmed {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text-soft);
+    box-shadow: none;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   /* Disable all reveal animation states for print */
