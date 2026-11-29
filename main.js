@@ -389,7 +389,10 @@ function enrichProjects(section) {
     const liClone = li.cloneNode(true);
     liClone.querySelector('strong')?.remove();
     liClone.querySelector('em')?.remove();
-    const descHtml = liClone.innerHTML.replace(/^[\s—\-–—]+/, '').trim();
+    // Loose lists (blank line between items) wrap each item's content in a
+    // <p>: strip the separator from inside it, not from the <li>'s markup.
+    const box = liClone.querySelector('p') || liClone;
+    const descHtml = box.innerHTML.replace(/^[\s—\-–—]+/, '').trim();
 
     const card = document.createElement('article');
     card.className = 'project';
