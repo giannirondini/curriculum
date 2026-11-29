@@ -23,8 +23,11 @@ const IRREGULAR = {
 
 // Deliberately crude: index and query go through the same function, so it
 // only needs to be consistent (migration / migrated / migrate -> "migrat").
+// Own-key lookup so visitor words like 'constructor' never hit Object.prototype.
+const irregular = (w) => (Object.hasOwn(IRREGULAR, w) ? IRREGULAR[w] : null);
+
 export function stem(w) {
-  if (IRREGULAR[w]) return IRREGULAR[w];
+  if (irregular(w)) return irregular(w);
   let t = w;
   if (t.length <= 3) return t;
   // Fold British spelling onto American before suffix stripping, so
@@ -39,7 +42,7 @@ export function stem(w) {
   else if (t.endsWith('ing') && t.length > 5) t = t.slice(0, -3);
   else if (t.endsWith('ed') && t.length > 4) t = t.slice(0, -2);
   if (t.endsWith('e') && t.length > 4) t = t.slice(0, -1); // optimize -> optimiz, migrate -> migrat
-  return IRREGULAR[t] || t;
+  return irregular(t) || t;
 }
 
 export const terms = (text) =>

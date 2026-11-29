@@ -199,7 +199,8 @@ export function createFacts(model) {
   }
 
   function related(word) {
-    let key = RELATED[word] ? word : null;
+    // Own-key check: 'constructor' / 'toString' must not resolve to Object.prototype.
+    let key = Object.hasOwn(RELATED, word) ? word : null;
     if (!key) {
       key = Object.keys(RELATED).find((k) => k.length > 3 && levenshtein(k, word) <= 1) || null;
     }
