@@ -21,7 +21,7 @@ There is no build, lint, or test setup. The site runs directly from source.
 python3 -m http.server 8000
 
 # Deploy: push to main. .github/workflows/deploy.yml stages all files
-# (excluding prompt.md, README.md, .git, .github, .DS_Store) and publishes
+# (excluding README.md, CLAUDE.md, .git, .github, .DS_Store) and publishes
 # via actions/deploy-pages. Repo Settings → Pages must use "Source: GitHub Actions".
 ```
 

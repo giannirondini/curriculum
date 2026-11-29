@@ -12,11 +12,16 @@ const GENERIC = new Set(['functions', 'i']);
 
 // Common shorthands -> vocabulary phrase (only applied if the target exists).
 const ALIASES = {
+  // Multi-word aliases first: entities() consumes words in insertion order.
+  'copilot customization': 'github copilot advanced customisation',
+  'copilot customisation': 'github copilot advanced customisation',
   js: 'javascript', ts: 'typescript', py: 'python', node: 'nodejs',
   copilot: 'github copilot', claude: 'claude code', gha: 'github actions',
   'gh actions': 'github actions', 'spring boot': 'spring', springboot: 'spring',
   llm: 'local llm deployment', llms: 'local llm deployment', 'local llms': 'local llm deployment',
   'api management': 'azure api management', 'event driven': 'event driven architecture',
+  'ai foundry': 'azure ai foundry', foundry: 'azure ai foundry', 'apache ossie': 'ossie',
+  'multi agent': 'multi agent systems', multiagent: 'multi agent systems', aidlc: 'ai dlc',
 };
 
 // Not in the CV? Point at what is. Values are resolved against the
@@ -37,7 +42,7 @@ const RELATED = {
   scala: ['Java'],
   go: ['Java', 'Python'],
   golang: ['Java', 'Python'],
-  rust: ['C / C++', 'Swift'],
+  rust: ['C++', 'Swift'],
   csharp: ['Java', 'TypeScript'],
   dotnet: ['Java', 'Spring', 'Quarkus'],
   php: ['Java', 'TypeScript', 'Python'],
@@ -50,12 +55,23 @@ const RELATED = {
   kafka: ['Event-driven architecture', 'Microservices'],
   rabbitmq: ['Event-driven architecture', 'Microservices'],
   gitlab: ['GitHub Actions', 'Jenkins', 'ArgoCD'],
-  openai: ['GitHub Copilot customization', 'Claude Code', 'Ollama', 'MCP (Model Context Protocol)'],
-  chatgpt: ['GitHub Copilot customization', 'Claude Code', 'Ollama'],
-  gpt: ['GitHub Copilot customization', 'Claude Code', 'Ollama'],
-  gemini: ['GitHub Copilot customization', 'Claude Code', 'Ollama'],
-  langchain: ['MCP (Model Context Protocol)', 'Custom agents', 'Python'],
-  rag: ['Context engineering', 'Prompt engineering', 'MCP (Model Context Protocol)'],
+  openai: ['GitHub Copilot', 'Claude Code', 'Azure AI Foundry', 'Ollama', 'MCP'],
+  chatgpt: ['GitHub Copilot', 'Claude Code', 'Ollama'],
+  gpt: ['GitHub Copilot', 'Claude Code', 'Azure AI Foundry', 'Ollama'],
+  gemini: ['GitHub Copilot', 'Claude Code', 'Ollama'],
+  bedrock: ['Azure AI Foundry', 'Multi-agent systems'],
+  vertex: ['Azure AI Foundry', 'Multi-agent systems'],
+  langchain: ['LangGraph', 'Custom agents', 'Multi-agent systems', 'Python'],
+  llamaindex: ['LangGraph', 'Context engineering', 'Python'],
+  crewai: ['LangGraph', 'Multi-agent systems', 'Custom agents'],
+  autogen: ['LangGraph', 'Multi-agent systems', 'Custom agents'],
+  rag: ['Context engineering', 'Ossie', 'LangGraph', 'MCP'],
+  texttosql: ['LangGraph', 'SQL', 'Ossie', 'Azure Databricks'],
+  nl2sql: ['LangGraph', 'SQL', 'Ossie', 'Azure Databricks'],
+  dbt: ['Ossie', 'SQL', 'Azure Databricks'],
+  spark: ['Azure Databricks', 'Python', 'SQL'],
+  pyspark: ['Azure Databricks', 'Python'],
+  snowflake: ['Azure Databricks', 'SQL'],
   pytorch: ['Python', 'Local LLM deployment'],
   tensorflow: ['Python', 'Local LLM deployment'],
   ios: ['Swift'],
@@ -125,7 +141,7 @@ export function createFacts(model) {
         return n.tech.some((t) => hasPhrase(t, phrase)) || hasPhrase(n.text, phrase) || hasPhrase(n.name, phrase);
       }),
     );
-    // Exact Core Competencies skill ("C / C++", "Azure (…)")? Also apply the
+    // Exact Core Competencies skill ("Node.js", "Azure (…)")? Also apply the
     // classic site's chip semantics, which understand its variants.
     cats
       .filter((h) => skillVariants(h.skill).some((v) => norm(v) === phrase))
